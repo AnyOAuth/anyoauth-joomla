@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>System - AnyOAuth Login</name>
+	<author>AnyOAuth</author>
+	<creationDate>2026-12-12</creationDate>
+	<copyright>(C) 2026 AnyOAuth</copyright>
+	<license>MIT</license>
+	<authorEmail>support@anyoauth.com</authorEmail>
+	<authorUrl>https://anyoauth.com</authorUrl>
+	<version>0.1.0</version>
+	<description>PLG_SYSTEM_ANYOAUTH_XML_DESCRIPTION</description>
+
+	<files>
+		<filename plugin="anyoauth">anyoauth.php</filename>
+		<folder>src</folder>
+	</files>
+
+	<languages>
+		<language tag="en-GB">language/en-GB/en-GB.plg_system_anyoauth.ini</language>
+	</languages>
+
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field name="client_id" type="text" label="PLG_SYSTEM_ANYOAUTH_CLIENT_ID" description="PLG_SYSTEM_ANYOAUTH_CLIENT_ID_DESC" size="50" />
+				<field name="client_secret" type="password" label="PLG_SYSTEM_ANYOAUTH_CLIENT_SECRET" description="PLG_SYSTEM_ANYOAUTH_CLIENT_SECRET_DESC" size="50" />
+				<field name="provider" type="list" label="PLG_SYSTEM_ANYOAUTH_PROVIDER" description="PLG_SYSTEM_ANYOAUTH_PROVIDER_DESC" default="google">
+					<option value="google">PLG_SYSTEM_ANYOAUTH_GOOGLE</option>
+					<option value="github">PLG_SYSTEM_ANYOAUTH_GITHUB</option>
+					<option value="email">PLG_SYSTEM_ANYOAUTH_EMAIL</option>
+				</field>
+				<field name="default_group" type="sql" label="PLG_SYSTEM_ANYOAUTH_GROUP" description="PLG_SYSTEM_ANYOAUTH_GROUP_DESC" query="SELECT id AS value, title AS text FROM #__usergroups ORDER BY title ASC" default="2" />
+				<field name="button_label" type="text" label="PLG_SYSTEM_ANYOAUTH_LABEL" description="PLG_SYSTEM_ANYOAUTH_LABEL_DESC" default="Continue with AnyOAuth" size="40" />
+				<field name="api_base" type="url" label="PLG_SYSTEM_ANYOAUTH_API_BASE" description="PLG_SYSTEM_ANYOAUTH_API_BASE_DESC" default="https://api.anyoauth.com" size="50" filter="url" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>
